@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Tab Memory Saver</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>// Tab Memory Saver</h1>
+
+    <div class="row">
+      <label for="minutes">Discard after</label>
+      <div class="field">
+        <input type="number" id="minutes" min="1" step="1" value="5" />
+        <span>minutes</span>
+      </div>
+    </div>
+
+    <div class="row toggles">
+      <label class="toggle">
+        <input type="checkbox" id="ignorePinned" checked />
+        <span>Ignore pinned tabs</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="ignoreAudible" checked />
+        <span>Ignore audible tabs</span>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="save">Save</button>
+      <button id="snooze" class="secondary">Snooze all (except current)</button>
+    </div>
+
+    <p class="hint">Uses Chrome’s <code>lastAccessed</code> to detect inactive tabs and <code>chrome.tabs.discard()</code> to free RAM.</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
